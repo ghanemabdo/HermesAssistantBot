@@ -1,0 +1,64 @@
+# ~/.hermes/email-assistant/accounts.yaml   (chmod 600 — contains secrets)
+# Passwords can be inline (password:) or referenced from ~/.hermes/email-assistant/secrets.env
+# with password_env:. App passwords only — never your real account password.
+
+timezone: America/Vancouver        # IANA zone used for every time the agent shows you
+
+me:
+  name: Your Name                  # used in From: and sign-offs
+  # signature: |
+  #   Abdu
+
+allow_send: true                   # set false to make the agent draft-only (it can never send)
+
+accounts:
+  - id: gmail                      # short id you'll see in alerts, e.g. "· gmail"
+    provider: gmail                # gmail | icloud | fastmail | yahoo | imap
+    email: you@gmail.com
+    password_env: GMAIL_APP_PASSWORD     # Google Account → Security → 2-Step Verification → App passwords
+    # aliases: [you@yourdomain.com]      # other addresses that count as "me"
+    # folders: [INBOX]                   # folders to watch (default INBOX)
+
+  - id: icloud
+    provider: icloud
+    email: you@icloud.com          # your @icloud.com / @me.com address (used for IMAP + SMTP login)
+    password_env: ICLOUD_APP_PASSWORD    # account.apple.com → Sign-In and Security → App-Specific Passwords
+    # aliases: [you@me.com, you@mac.com]
+
+  # Any other IMAP provider (custom domain, Proton Bridge, Zoho, ...)
+  # - id: work
+  #   provider: imap
+  #   email: me@company.com
+  #   imap_host: imap.company.com
+  #   imap_port: 993
+  #   smtp_host: smtp.company.com
+  #   smtp_port: 587
+  #   smtp_security: starttls        # or ssl (port 465)
+  #   password_env: WORK_PASSWORD
+  #   drafts: Drafts                 # only needed if the server doesn't advertise special-use folders
+  #   sent: Sent
+
+# People whose mail always pings you (substring match on address or name)
+vip_senders:
+  # - "@family-domain.com"
+  # - "jane doe"
+
+# Senders that never ping you (substring match)
+ignore_senders:
+  # - "linkedin.com"
+
+# important_keywords: [...]   # override the built-in list (renew, expire, payment failed, interview, ...)
+
+calendars:
+  ics:
+    # Google Calendar → Settings → <calendar> → Integrate calendar → "Secret address in iCal format"
+    - name: Google
+      url_env: GOOGLE_CAL_ICS_URL
+    # add more ICS feeds (work calendar, TripIt, holidays...) the same way
+  caldav:
+    # iCloud calendars via CalDAV with the same kind of app-specific password
+    - name: iCloud
+      url: https://caldav.icloud.com/
+      username: you@icloud.com     # your Apple Account email
+      password_env: ICLOUD_APP_PASSWORD
+      # calendars: [Home, Work]    # optional filter; run `cal calendars` to list names

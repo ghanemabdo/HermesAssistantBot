@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Wrapper: run mailbox.py with the email-assistant virtualenv.
+EA_HOME="${EMAIL_ASSISTANT_HOME:-${HERMES_HOME:-$HOME/.hermes}/email-assistant}"
+PY="$EA_HOME/venv/bin/python"; [ -x "$PY" ] || PY=python3
+exec "$PY" "$(dirname "$(readlink -f "$0")")/mailbox.py" "$@"

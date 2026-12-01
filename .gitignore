@@ -1,0 +1,15 @@
+# Never commit real credentials or runtime state
+accounts.yaml
+secrets.env
+*.env
+!config/secrets.example.env
+state.json
+refs.json
+drafts.json
+history.json
+dismissed.json
+venv/
+__pycache__/
+*.pyc
+*.tar.gz
+.DS_Store
